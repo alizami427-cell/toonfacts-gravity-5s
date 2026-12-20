@@ -233,9 +233,10 @@ export const fxDust = (p, k, col = "#d8cec0") => {
 };
 
 export const fxSplash2d = (p, t) => {
+  // Align splash base cleanly to card ground (y = 975) so splash always erupts off the street!
   p.g.save();
-  p.g.translate(-100, 100);
-  p.g.scale(0.95, 0.95);
+  p.g.translate(-100, 290);
+  p.g.scale(1.0, 1.0);
   fxSplash(p, t);
   p.g.restore();
 };

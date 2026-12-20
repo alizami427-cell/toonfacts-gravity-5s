@@ -139,8 +139,8 @@ export const camAt = (f) => {
     case 'sec1_title':
       // Crisp full uncropped look at the giant LED billboard "DETIK 1"
       c = camFromKeys([
-        { f: 323, pos: [0.0, 5.2, 4.2], look: [0.0, 6.1, -12.6], fov: 42, roll: 0 },
-        { f: 356, pos: [0.0, 5.6, 1.8], look: [0.0, 6.2, -12.6], fov: 38, roll: -1.5, ease: 'easeOut' },
+        { f: 323, pos: [0.0, 5.4, 9.2], look: [0.0, 6.2, -12.6], fov: 44, roll: 0 },
+        { f: 356, pos: [0.0, 5.8, 7.2], look: [0.0, 6.2, -12.6], fov: 40, roll: -1.5, ease: 'easeOut' },
       ], f, { kicks: KICKS });
       break;
 
@@ -152,10 +152,10 @@ export const camAt = (f) => {
       break;
 
     case 'sec1_coffee':
-      // Crisp macro glide across sunlit cafe table: sneaker, KOPI mug, floating dark coffee orbs & bike wheel!
+      // Crisp macro glide across sunlit cafe table: full sneaker, KOPI mug, coffee orbs & bike wheel!
       c = camFromKeys([
-        { f: 436, pos: [-80.4, 1.95, 3.2], look: [-79.95, 1.55, 0.2], fov: 42, roll: 0 },
-        { f: 490, pos: [-79.55, 2.35, 2.85], look: [-79.85, 1.82, 0.2], fov: 38, roll: -2.0 },
+        { f: 436, pos: [-80.15, 2.05, 4.4], look: [-80.0, 1.55, 0.2], fov: 44, roll: 0 },
+        { f: 490, pos: [-79.85, 2.35, 3.85], look: [-80.0, 1.80, 0.2], fov: 40, roll: -2.0 },
       ], f, { kicks: KICKS });
       c.shadowAt = [-80, 1.2, 0];
       break;
@@ -175,11 +175,11 @@ export const camAt = (f) => {
       break;
 
     case 'sec2_earth':
-      // Sweeping orbital glide around spinning 3D Earth + full uncropped "1.670 KM/JAM" placard!
+      // Sweeping orbital glide around full spinning 3D Earth + full uncropped "1.670 KM/JAM" placard!
       c = camFromKeys([
-        { f: 615, pos: [158.2, 0.6, 15.6], look: [160.0, -1.1, 0.0], fov: 44, roll: -1.5 },
-        { f: 705, pos: [160.0, -0.2, 13.8], look: [160.0, -1.25, 0.0], fov: 42, roll: 1.0 },
-        { f: 786, pos: [162.2, 0.4, 14.4], look: [160.0, -1.15, 0.0], fov: 40, roll: 2.5 },
+        { f: 615, pos: [158.4, 0.5, 18.6], look: [160.0, -1.0, 0.0], fov: 44, roll: -1.5 },
+        { f: 705, pos: [160.0, -0.2, 17.2], look: [160.0, -1.15, 0.0], fov: 42, roll: 1.0 },
+        { f: 786, pos: [161.8, 0.3, 17.6], look: [160.0, -1.05, 0.0], fov: 41, roll: 2.2 },
       ], f, { kicks: KICKS });
       c.shadowAt = [160, 0, 0];
       break;
@@ -196,11 +196,11 @@ export const camAt = (f) => {
     }
 
     case 'sec3_beach':
-      // Sweeping seaside crane showing PANTAI KOTA sign, panicked tourist & 18 rising 3D ocean spheres!
+      // Sweeping seaside crane showing full PANTAI KOTA sign, panicked tourist & 18 rising 3D ocean spheres!
       c = camFromKeys([
-        { f: 979,  pos: [98.5, 2.4, 10.6], look: [99.6, 2.3, -2.5], fov: 46, roll: 0 },
-        { f: 1040, pos: [100.8, 3.6, 9.8], look: [100.0, 3.6, -5.0], fov: 46, roll: -2.0 },
-        { f: 1095, pos: [102.5, 4.8, 9.2], look: [100.2, 4.6, -6.5], fov: 45, roll: -3.0 },
+        { f: 979,  pos: [99.2, 2.5, 12.2], look: [99.6, 2.3, -2.0], fov: 46, roll: 0 },
+        { f: 1040, pos: [99.8, 3.4, 11.4], look: [99.7, 3.4, -4.2], fov: 46, roll: -1.8 },
+        { f: 1095, pos: [100.6, 4.4, 10.6], look: [99.8, 4.3, -5.8], fov: 45, roll: -2.8 },
       ], f, { kicks: KICKS });
       c.shadowAt = [100, 1, 0];
       break;
@@ -209,17 +209,17 @@ export const camAt = (f) => {
       // Surreal upside-down aquarium city: gasping blue-cheek hero surrounded by cars, boulders & water blobs!
       c = camFromKeys([
         { f: 1096, pos: [0.5, 5.2, 7.6],  look: [0.0, 5.0, 0.0], fov: 44, roll: 2.5 },
-        { f: 1175, pos: [-1.4, 5.6, 6.2], look: [0.0, 5.3, 0.0], fov: 38, roll: -2.5 },
+        { f: 1175, pos: [-1.4, 5.6, 6.6], look: [0.0, 5.2, 0.0], fov: 40, roll: -2.5 },
         { f: 1246, pos: [-0.8, 5.9, 8.4], look: [0.0, 5.6, -2.0], fov: 44, roll: -3.5 },
       ], f, { kicks: KICKS });
       break;
 
     case 'zero_freeze':
-      // DEAD SILENCE apex freeze: hero hanging frozen + billboard "0" gleaming behind!
+      // DEAD SILENCE apex freeze: hero hanging frozen + giant "0" billboard completely clear behind!
       c = camFromKeys([
-        { f: 1247, pos: [0.2, 6.1, 6.4], look: [0.0, 6.15, -6.0], fov: 42, roll: 0 },
-        { f: 1292, pos: [0.0, 6.15, 5.2], look: [0.0, 6.2, -6.0], fov: 36, roll: -3.0 },
-        { f: 1310, pos: [0.0, 6.15, 4.7], look: [0.0, 6.2, -6.0], fov: 34, roll: -4.2 },
+        { f: 1247, pos: [0.2, 5.8, 7.8], look: [0.0, 6.0, -6.0], fov: 44, roll: 0 },
+        { f: 1292, pos: [0.0, 5.9, 6.6], look: [0.0, 6.1, -6.0], fov: 40, roll: -2.5 },
+        { f: 1310, pos: [0.0, 5.9, 6.0], look: [0.0, 6.1, -6.0], fov: 38, roll: -3.8 },
       ], f, { kicks: KICKS });
       break;
 
@@ -444,36 +444,40 @@ export const worldAt = (f) => {
       const k = ramp(f, 1096, 1246);
       W.bb = 'd5';
       W.cars = [
-        { x: -3.2, y: 5.5 + Math.sin(f * 0.06) * 0.4, z: -2.6, rx: 0.4 + k * 0.5, ry: 0.7, rz: 0.35 },
-        { x: 3.4,  y: 6.4 + Math.cos(f * 0.05) * 0.4, z: -3.2, rx: -0.35, ry: 2.2 + k * 0.4, rz: -0.4 },
+        { x: -3.6, y: 5.5 + Math.sin(f * 0.06) * 0.4, z: -2.6, rx: 0.4 + k * 0.5, ry: 0.7, rz: 0.35 },
+        { x: 3.6,  y: 6.4 + Math.cos(f * 0.05) * 0.4, z: -3.2, rx: -0.35, ry: 2.2 + k * 0.4, rz: -0.4 },
         { x: -6.5, y: 7.5, z: -5.5, rx: 0.5, ry: 1.1, rz: 0.5 },
         { x: 6.8,  y: 4.8, z: -5.2, rx: -0.4, ry: 2.6, rz: -0.3 },
       ];
       W.rocks = [
-        { x: -2.0, y: 4.2 + k * 0.8, z: -1.0 },
-        { x: 2.1,  y: 6.8 + k * 0.5, z: -1.5 },
-        { x: 0.5,  y: 7.8 + k * 0.6, z: -3.0 },
-        { x: -4.2, y: 6.2, z: -2.2 },
+        { x: -2.6, y: 4.2 + k * 0.8, z: -1.4 },
+        { x: 2.6,  y: 6.8 + k * 0.5, z: -1.8 },
+        { x: -3.2, y: 7.8 + k * 0.6, z: -3.2 },
+        { x: 3.4,  y: 3.8, z: -2.2 },
       ];
-      W.cityWater = Array.from({ length: 12 }, (_, i) => ({
-        x: Math.sin(i * 1.9 + f * 0.02) * 5.8,
-        y: 3.6 + (i % 4) * 1.4 + Math.cos(f * 0.05 + i) * 0.4,
-        z: -1.2 - (i % 3) * 2.4,
-        s: 0.85 + (i % 3) * 0.35,
-      }));
+      // Flank water orbs cleanly on left & right (keep center clear behind hero & billboard!)
+      W.cityWater = Array.from({ length: 12 }, (_, i) => {
+        const side = i % 2 ? 1 : -1;
+        return {
+          x: side * (2.35 + (i % 4) * 1.15),
+          y: 3.4 + (i % 4) * 1.55 + Math.cos(f * 0.05 + i) * 0.35,
+          z: -1.4 - (i % 3) * 2.2,
+          s: 0.72 + (i % 3) * 0.28,
+        };
+      });
       break;
     }
 
     case 'zero_freeze':
       W.bb = f < 1288 ? 'd5' : 'zero';
       W.cars = [
-        { x: -3.0, y: 6.6, z: -2.5, rx: 0.55, ry: 0.8, rz: 0.42 },
-        { x: 3.2,  y: 7.2, z: -3.0, rx: -0.4, ry: 2.3, rz: -0.45 },
-        { x: -6.2, y: 8.2, z: -5.5, rx: 0.5, ry: 1.0, rz: 0.5 },
-        { x: 6.4,  y: 5.8, z: -5.2, rx: -0.4, ry: 2.6, rz: -0.3 },
+        { x: -3.8, y: 6.6, z: -2.5, rx: 0.55, ry: 0.8, rz: 0.42 },
+        { x: 3.8,  y: 7.2, z: -3.0, rx: -0.4, ry: 2.3, rz: -0.45 },
+        { x: -6.5, y: 8.2, z: -5.5, rx: 0.5, ry: 1.0, rz: 0.5 },
+        { x: 6.5,  y: 5.8, z: -5.2, rx: -0.4, ry: 2.6, rz: -0.3 },
       ];
       W.cityWater = Array.from({ length: 8 }, (_, i) => ({
-        x: Math.sin(i * 2.1) * 4.8, y: 4.8 + (i % 4) * 1.2, z: -1.8 - (i % 3) * 2.0, s: 0.9,
+        x: (i % 2 ? 1 : -1) * (2.8 + (i % 3) * 1.2), y: 4.5 + (i % 4) * 1.3, z: -2.0 - (i % 3) * 1.8, s: 0.78,
       }));
       break;
 
@@ -482,13 +486,13 @@ export const worldAt = (f) => {
       W.bb = 'back';
       const fall = k * k * 8.5;
       W.cars = [
-        { x: -3.0, y: Math.max(0, 6.6 - fall), z: -2.5, rx: 0.55 + k, ry: 0.8, rz: 0.42 },
-        { x: 3.2,  y: Math.max(0, 7.6 - fall * 0.95), z: -3.0, rx: -0.4 - k, ry: 2.3, rz: -0.45 },
-        { x: -6.2, y: Math.max(0, 8.8 - fall), z: -5.5, rx: 0.5, ry: 1.0, rz: 0.5 },
-        { x: 6.4,  y: Math.max(0, 6.8 - fall), z: -5.2, rx: -0.4, ry: 2.6, rz: -0.3 },
+        { x: -3.6, y: Math.max(0, 6.6 - fall), z: -2.5, rx: 0.55 + k, ry: 0.8, rz: 0.42 },
+        { x: 3.6,  y: Math.max(0, 7.6 - fall * 0.95), z: -3.0, rx: -0.4 - k, ry: 2.3, rz: -0.45 },
+        { x: -6.5, y: Math.max(0, 8.8 - fall), z: -5.5, rx: 0.5, ry: 1.0, rz: 0.5 },
+        { x: 6.5,  y: Math.max(0, 6.8 - fall), z: -5.2, rx: -0.4, ry: 2.6, rz: -0.3 },
       ];
       W.cityWater = Array.from({ length: 8 }, (_, i) => ({
-        x: Math.sin(i * 2.1) * 4.6, y: Math.max(0.2, 5.4 + (i % 4) * 1.3 - fall * 0.9), z: -1.8 - (i % 3) * 1.8, s: 0.9,
+        x: (i % 2 ? 1 : -1) * (2.6 + (i % 3) * 1.1), y: Math.max(0.2, 5.2 + (i % 4) * 1.3 - fall * 0.9), z: -1.8 - (i % 3) * 1.8, s: 0.78,
       }));
       break;
     }
@@ -552,9 +556,9 @@ export const worldAt = (f) => {
 
     case 'punchline_shadow': {
       W.bb = 'back';
-      // Giant ominous shadow expands under hero's feet from f=1852..1915!
-      const shK = M.easeIn(ramp(f, 1852, 1915));
-      W.shadowScale = 0.2 + shK * 6.8;
+      // Giant ominous shadow visibly expands under hero's feet from f=1848..1915!
+      const shK = M.smooth(ramp(f, 1848, 1915));
+      W.shadowScale = 0.7 + shK * 7.8;
       W.shadowX = 0; W.shadowZ = 0;
       // Red sedan + boulder slam straight down right over hero at f=1916!!
       const carY = dropY(f, 1900, 1916, 15.0, 0.05);
@@ -816,13 +820,13 @@ export const fxAt = (f, T) => {
   if (S.id === 'rain_chaos') {
     if (f >= 1555 && f < 1585) { const k = q((f - 1555) / 30, 2); out.push(FX('rc1_' + k, (p) => T.fxDust(p, k), [-2.8, 0.2, -1.0], 2.5)); }
     if (f >= 1590 && f < 1622) { const k = q((f - 1590) / 32, 2); out.push(FX('rc2_' + k, (p) => T.fxDust(p, k), [2.8, 0.2, -1.6], 2.6)); }
-    if (f >= 1660 && f < 1712) { const t = q((f - 1660) / 52, 2); out.push(FX('spl_' + t, (p) => T.fxSplash2d(p, t), [0.0, 0.2, -0.4], 4.2)); }
+    if (f >= 1660 && f < 1712) { const t = q((f - 1660) / 52, 2); out.push(FX('spl_' + t, (p) => T.fxSplash2d(p, t), [0.0, 0.05, -0.4], 3.8)); }
   }
 
   if (S.id === 'punchline_shadow' && f >= 1916) {
     const k = q(clamp((f - 1916) / 19), 2);
-    out.push(FX('fdu_' + k, (p) => T.fxDust(p, k), [0.0, 0.2, 0.6], 2.8));
-    out.push(FX('fspl_' + k, (p) => T.fxSplash2d(p, k), [0.0, 0.25, 0.9], 2.9));
+    out.push(FX('fdu_' + k, (p) => T.fxDust(p, k), [0.0, 0.1, 0.6], 2.6));
+    out.push(FX('fspl_' + k, (p) => T.fxSplash2d(p, k), [0.0, 0.05, 0.8], 2.8));
   }
 
   return out;

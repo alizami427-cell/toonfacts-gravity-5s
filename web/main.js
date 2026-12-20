@@ -211,7 +211,7 @@ for (let i = 0; i < 12; i++) {
 }
 
 // Expanding ominous circular ground shadow for Shot 19 final gag!
-const shadowTex = P.clampTex(P.radial('12,8,20', 0.88));
+const shadowTex = P.clampTex(P.radial('6,4,14', 0.96));
 const finalShadow = new THREE.Mesh(
   new THREE.PlaneGeometry(1, 1),
   new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
@@ -241,8 +241,8 @@ for (let i = 0; i < 6; i++) {
   tangArrows.push(ag);
 }
 // Crisp unmirrored holographic placard "1.670 KM/JAM" floating cleanly below-front of Earth!
-const speedPlaque = new THREE.Group(); speedPlaque.position.set(0, -4.35, 2.2); spaceG.add(speedPlaque);
-add(new THREE.PlaneGeometry(4.8, 1.95), M.speedSign, 0, 0, 0, speedPlaque, { cast: false, recv: false });
+const speedPlaque = new THREE.Group(); speedPlaque.position.set(0, -4.45, 1.8); spaceG.add(speedPlaque);
+add(new THREE.PlaneGeometry(4.2, 1.72), M.speedSign, 0, 0, 0, speedPlaque, { cast: false, recv: false });
 
 // === ZONE C: Coastal Beach & Boardwalk (x = +80 .. +125, z = -35 .. +25) ===
 const beachG = new THREE.Group(); beachG.position.set(100, 0, 0); world.add(beachG);
@@ -253,7 +253,7 @@ oceanSurf.rotation.x = -Math.PI / 2;
 // Wooden boardwalk pier
 add(tbox(28, 0.35, 4.6, 2), M.planks, 0, 0.45, 2.5, beachG);
 // Crisp "PANTAI KOTA / DETIK 3-5" wooden sign facing +Z!
-const bSignG = new THREE.Group(); bSignG.position.set(-2.2, 0.45, 0.6); beachG.add(bSignG);
+const bSignG = new THREE.Group(); bSignG.position.set(-1.1, 0.45, 0.4); beachG.add(bSignG);
 add(tbox(0.14, 2.2, 0.14, 1), M.wood, -0.8, 1.1, 0, bSignG);
 add(tbox(0.14, 2.2, 0.14, 1), M.wood, 0.8, 1.1, 0, bSignG);
 add(tbox(2.4, 1.16, 0.12, 1), M.wood, 0, 1.95, 0, bSignG);
