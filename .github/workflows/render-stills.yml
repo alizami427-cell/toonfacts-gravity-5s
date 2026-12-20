@@ -1,0 +1,84 @@
+name: Render QA Stills
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Comma-separated still frame numbers"
+        required: false
+        default: "45,165,270,340,395,468,525,580,700,880,1045,1170,1296,1350,1460,1515,1610,1675,1790,1890,1920"
+
+jobs:
+  stills:
+    name: Render 21 QA stills + contact sheets + audio dry-run
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg + Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-numpy python3-pil
+
+      - name: Install Playwright Chromium
+        run: |
+          pnpm install
+          pnpm exec playwright install chromium --with-deps
+
+      - name: Render QA stills (2 parallel workers)
+        env:
+          WORKERS: "2"
+        run: |
+          node render.mjs stills/a "${{ inputs.frames || '45,165,270,340,395,468,525,580,700,880,1045,1170,1296,1350,1460,1515,1610,1675,1790,1890,1920' }}"
+
+      - name: Build readable contact sheets
+        run: |
+          python3 - << 'EOF'
+          import glob
+          from PIL import Image, ImageDraw
+          fs = sorted(glob.glob("stills/a/f*.jpg"))
+          def make_sheet(subset, out, cols=5):
+              if not subset: return
+              w, h = 270, 480
+              rows = (len(subset) + cols - 1) // cols
+              sh = Image.new("RGB", (w * min(cols, len(subset)), h * rows), (18, 18, 22))
+              draw = ImageDraw.Draw(sh)
+              for i, fp in enumerate(subset):
+                  im = Image.open(fp).resize((w, h))
+                  x, y = (i % cols) * w, (i // cols) * h
+                  sh.paste(im, (x, y))
+                  lbl = fp.split("/")[-1].replace(".jpg", "")
+                  draw.rectangle([x + 6, y + 6, x + 92, y + 32], fill=(0, 0, 0))
+                  draw.text((x + 12, y + 12), lbl, fill=(255, 255, 100))
+              sh.save(out, quality=90)
+              print("wrote", out, len(subset))
+          make_sheet(fs[:15], "stills/sheet_1.jpg", 5)
+          make_sheet(fs[15:], "stills/sheet_2.jpg", 5)
+          EOF
+
+      - name: Verify audio stems & exact -6.0 dB mix
+        run: |
+          python3 audio.py
+          python3 mix.py voice.wav music.wav sfx.wav mix_raw.wav
+
+      - name: Upload QA Stills Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-stills
+          path: |
+            stills/sheet_1.jpg
+            stills/sheet_2.jpg
+            stills/a/
+          retention-days: 7

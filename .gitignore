@@ -1,0 +1,8 @@
+node_modules/
+frames/
+out/
+stills/
+music.wav
+sfx.wav
+mix_raw.wav
+mix.wav

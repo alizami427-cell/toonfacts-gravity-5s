@@ -1,0 +1,128 @@
+name: Render Full 1080x1920 MP4
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Output video title"
+        required: false
+        default: "Gravitasi-Mati-5-Detik"
+
+jobs:
+  render-shard:
+    name: Shard ${{ matrix.shard }} (${{ matrix.range }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - shard: 1
+            range: "0-120"
+          - shard: 2
+            range: "121-241"
+          - shard: 3
+            range: "242-362"
+          - shard: 4
+            range: "363-483"
+          - shard: 5
+            range: "484-604"
+          - shard: 6
+            range: "605-725"
+          - shard: 7
+            range: "726-846"
+          - shard: 8
+            range: "847-967"
+          - shard: 9
+            range: "968-1088"
+          - shard: 10
+            range: "1089-1209"
+          - shard: 11
+            range: "1210-1330"
+          - shard: 12
+            range: "1331-1451"
+          - shard: 13
+            range: "1452-1572"
+          - shard: 14
+            range: "1573-1693"
+          - shard: 15
+            range: "1694-1814"
+          - shard: 16
+            range: "1815-1935"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright Chromium
+        run: |
+          pnpm install
+          pnpm exec playwright install chromium --with-deps
+
+      - name: Render shard frames (2 parallel workers)
+        env:
+          WORKERS: "2"
+        run: |
+          node render.mjs frames "${{ matrix.range }}"
+
+      - name: Upload shard frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-shard-${{ matrix.shard }}
+          path: frames/f*.jpg
+          retention-days: 2
+
+  finalize:
+    name: Audio Mix + Encode MP4 + Final QA
+    needs: render-shard
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg + Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-numpy python3-pil
+
+      - name: Download all 16 frame shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-shard-*
+          path: frames
+          merge-multiple: true
+
+      - name: Verify complete frame sequence (0..1935 = 1936 frames)
+        run: |
+          COUNT=$(ls -1 frames/f*.jpg | wc -l)
+          echo "Found $COUNT frames"
+          test "$COUNT" -eq 1936
+
+      - name: Synthesize audio stems & lock exact -6.0 dB mix
+        run: |
+          python3 audio.py
+          python3 mix.py voice.wav music.wav sfx.wav mix_raw.wav
+
+      - name: Encode 1080x1920 30fps MP4 & Run QA
+        run: |
+          chmod +x finish.sh
+          bash finish.sh "${{ inputs.title || 'Gravitasi-Mati-5-Detik' }}"
+
+      - name: Upload Finished MP4 & QA Sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: finished-video
+          path: |
+            out/*.mp4
+            out/qa_sheet.jpg
+          retention-days: 7

@@ -1,0 +1,262 @@
+{
+ "duration": 64.53,
+ "frames30": 1936,
+ "source": "silence-align (cost 4.41)",
+ "segments": [
+  [
+   0.0,
+   2.947833
+  ],
+  [
+   3.244958,
+   4.377417
+  ],
+  [
+   4.512167,
+   6.165917
+  ],
+  [
+   6.315542,
+   7.082125
+  ],
+  [
+   7.545292,
+   10.359917
+  ],
+  [
+   11.008542,
+   11.621917
+  ],
+  [
+   11.975292,
+   14.41125
+  ],
+  [
+   14.629,
+   15.7405
+  ],
+  [
+   15.887917,
+   17.987375
+  ],
+  [
+   18.310125,
+   19.374583
+  ],
+  [
+   19.504333,
+   20.224125
+  ],
+  [
+   20.683875,
+   21.12825
+  ],
+  [
+   21.5345,
+   26.004208
+  ],
+  [
+   26.402167,
+   27.499542
+  ],
+  [
+   27.770875,
+   32.275667
+  ],
+  [
+   32.871417,
+   33.822375
+  ],
+  [
+   34.227708,
+   36.363375
+  ],
+  [
+   36.635167,
+   41.516583
+  ],
+  [
+   41.667458,
+   42.719708
+  ],
+  [
+   43.107542,
+   43.374625
+  ],
+  [
+   43.805667,
+   44.161333
+  ],
+  [
+   44.627083,
+   46.408667
+  ],
+  [
+   46.536708,
+   47.993292
+  ],
+  [
+   48.189042,
+   49.473875
+  ],
+  [
+   49.813625,
+   51.186292
+  ],
+  [
+   51.457542,
+   53.047083
+  ],
+  [
+   53.232667,
+   57.735292
+  ],
+  [
+   58.165167,
+   58.645875
+  ],
+  [
+   59.123458,
+   61.276542
+  ],
+  [
+   61.646292,
+   63.213083
+  ],
+  [
+   63.407125,
+   63.819542
+  ],
+  [
+   63.9555,
+   64.53
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Lima detik tanpa gravitasi kedengarannya seru,",
+   "s": 0.0,
+   "e": 2.948
+  },
+  {
+   "text": "sampai kamu sadar detik keenam bisa menghapus separuh kota.",
+   "s": 3.245,
+   "e": 7.082
+  },
+  {
+   "text": "Begini yang sebenarnya terjadi kalau gravitasi mendadak mati.",
+   "s": 7.545,
+   "e": 10.36
+  },
+  {
+   "text": "Detik satu.",
+   "s": 11.009,
+   "e": 11.622
+  },
+  {
+   "text": "Semua yang tidak dibaut ke tanah langsung terlepas.",
+   "s": 11.975,
+   "e": 14.411
+  },
+  {
+   "text": "Sepatu, sepeda,",
+   "s": 14.629,
+   "e": 15.741
+  },
+  {
+   "text": "kopi, bahkan mobilmu mulai melayang naik,",
+   "s": 15.888,
+   "e": 17.987
+  },
+  {
+   "text": "dan semua orang mengira ini keajaiban.",
+   "s": 18.31,
+   "e": 20.224
+  },
+  {
+   "text": "Detik dua.",
+   "s": 20.684,
+   "e": 21.128
+  },
+  {
+   "text": "Bumi ternyata tetap berputar lebih dari seribu enam ratus kilometer per jam di khatulistiwa.",
+   "s": 21.535,
+   "e": 26.004
+  },
+  {
+   "text": "Begitu gaya tarik hilang,",
+   "s": 26.402,
+   "e": 27.5
+  },
+  {
+   "text": "atmosfer mulai terlempar menjauh dan angin super kencang langsung mengamuk di mana-mana.",
+   "s": 27.771,
+   "e": 32.276
+  },
+  {
+   "text": "Detik tiga sampai lima.",
+   "s": 32.871,
+   "e": 33.822
+  },
+  {
+   "text": "Air laut menggelembung lepas dari pantainya,",
+   "s": 34.228,
+   "e": 36.363
+  },
+  {
+   "text": "tekanan udara anjlok membuat napas sesak, dan kota berubah seperti akuarium terbalik penuh barang beterbangan.",
+   "s": 36.635,
+   "e": 41.517
+  },
+  {
+   "text": "Lalu,",
+   "s": 41.667,
+   "e": 42.72
+  },
+  {
+   "text": "nol.",
+   "s": 43.108,
+   "e": 43.375
+  },
+  {
+   "text": "Gravitasi menyala lagi tanpa peringatan.",
+   "s": 43.806,
+   "e": 46.409
+  },
+  {
+   "text": "Dan inilah bagian paling gilanya.",
+   "s": 46.537,
+   "e": 49.474
+  },
+  {
+   "text": "Bukan cuma kamu yang jatuh,",
+   "s": 49.814,
+   "e": 51.186
+  },
+  {
+   "text": "melainkan ribuan mobil, batu,",
+   "s": 51.458,
+   "e": 53.047
+  },
+  {
+   "text": "dan jutaan ton air di atas kepalamu ikut menghantam turun bersamaan.",
+   "s": 53.233,
+   "e": 57.735
+  },
+  {
+   "text": "Selamat,",
+   "s": 58.165,
+   "e": 58.646
+  },
+  {
+   "text": "kamu berhasil selamat dari lima detik melayang,",
+   "s": 59.123,
+   "e": 61.277
+  },
+  {
+   "text": "tepat sebelum semuanya mendarat di atasmu.",
+   "s": 61.646,
+   "e": 64.53
+  }
+ ]
+}
